@@ -1,0 +1,1582 @@
+{
+  "version": "1.0",
+  "generated_for": "Scratch 0.5B FIM model",
+  "special_tokens": {
+    "fim_prefix": "<|fim_prefix|>",
+    "fim_suffix": "<|fim_suffix|>",
+    "fim_middle": "<|fim_middle|>",
+    "eos": "<|endoftext|>",
+    "chat_bos": "<|im_start|>",
+    "chat_eos": "<|im_end|>"
+  },
+  "fim_layout": "<|fim_prefix|>\\n{prefix}<|fim_suffix|>\\n{suffix}<|fim_middle|>\\n{middle}",
+  "env_header_template": "// [ENV_EXTENSIONS]\\n// {ext_id}: {sig1} | {sig2} | ...",
+  "native_blocks": [
+    {
+      "id": "motion_move",
+      "category": "motion",
+      "template": "move (10) steps",
+      "count": 36589,
+      "before": 22858,
+      "status": "high"
+    },
+    {
+      "id": "motion_turn_cw",
+      "category": "motion",
+      "template": "turn cw (15) degrees",
+      "count": 16112,
+      "before": 5095,
+      "status": "high"
+    },
+    {
+      "id": "motion_turn_ccw",
+      "category": "motion",
+      "template": "turn ccw (15) degrees",
+      "count": 4448,
+      "before": 2703,
+      "status": "ok"
+    },
+    {
+      "id": "motion_goto_xy",
+      "category": "motion",
+      "template": "go to x: (0) y: (0)",
+      "count": 347089,
+      "before": 311188,
+      "status": "high"
+    },
+    {
+      "id": "motion_goto_random",
+      "category": "motion",
+      "template": "go to [random position v]",
+      "count": 1658,
+      "before": 0,
+      "status": "ok"
+    },
+    {
+      "id": "motion_glide_xy",
+      "category": "motion",
+      "template": "glide (1) secs to x: (0) y: (0)",
+      "count": 3280,
+      "before": 0,
+      "status": "ok"
+    },
+    {
+      "id": "motion_glide_to",
+      "category": "motion",
+      "template": "glide (1) secs to [Sprite v]",
+      "count": 1629,
+      "before": 0,
+      "status": "ok"
+    },
+    {
+      "id": "motion_point_dir",
+      "category": "motion",
+      "template": "point in direction (90)",
+      "count": 42280,
+      "before": 34331,
+      "status": "high"
+    },
+    {
+      "id": "motion_point_towards",
+      "category": "motion",
+      "template": "point towards [mouse-pointer v]",
+      "count": 7802,
+      "before": 6057,
+      "status": "high"
+    },
+    {
+      "id": "motion_change_x",
+      "category": "motion",
+      "template": "change x by (10)",
+      "count": 42465,
+      "before": 39197,
+      "status": "high"
+    },
+    {
+      "id": "motion_set_x",
+      "category": "motion",
+      "template": "set x to (0)",
+      "count": 22605,
+      "before": 16642,
+      "status": "high"
+    },
+    {
+      "id": "motion_change_y",
+      "category": "motion",
+      "template": "change y by (10)",
+      "count": 47363,
+      "before": 40241,
+      "status": "high"
+    },
+    {
+      "id": "motion_set_y",
+      "category": "motion",
+      "template": "set y to (0)",
+      "count": 22270,
+      "before": 20161,
+      "status": "high"
+    },
+    {
+      "id": "motion_bounce",
+      "category": "motion",
+      "template": "if on edge, bounce",
+      "count": 1745,
+      "before": 0,
+      "status": "ok"
+    },
+    {
+      "id": "motion_rotation_style",
+      "category": "motion",
+      "template": "set rotation style [left-right v]",
+      "count": 1658,
+      "before": 0,
+      "status": "ok"
+    },
+    {
+      "id": "motion_x_position",
+      "category": "motion",
+      "template": "(x position)",
+      "count": 75826,
+      "before": 67149,
+      "status": "high"
+    },
+    {
+      "id": "motion_y_position",
+      "category": "motion",
+      "template": "(y position)",
+      "count": 69776,
+      "before": 64953,
+      "status": "high"
+    },
+    {
+      "id": "motion_direction",
+      "category": "motion",
+      "template": "(direction)",
+      "count": 6535,
+      "before": 4790,
+      "status": "high"
+    },
+    {
+      "id": "looks_say",
+      "category": "looks",
+      "template": "say [Hello!]",
+      "count": 93401,
+      "before": 56631,
+      "status": "high"
+    },
+    {
+      "id": "looks_say_for",
+      "category": "looks",
+      "template": "say [Hello!] for (2) seconds",
+      "count": 248495,
+      "before": 94952,
+      "status": "high"
+    },
+    {
+      "id": "looks_think",
+      "category": "looks",
+      "template": "think [Hmm...]",
+      "count": 4973,
+      "before": 0,
+      "status": "ok"
+    },
+    {
+      "id": "looks_think_for",
+      "category": "looks",
+      "template": "think [Hmm...] for (2) seconds",
+      "count": 4799,
+      "before": 0,
+      "status": "ok"
+    },
+    {
+      "id": "looks_switch_costume",
+      "category": "looks",
+      "template": "switch costume to [costume1 v]",
+      "count": 25987,
+      "before": 16215,
+      "status": "high"
+    },
+    {
+      "id": "looks_next_costume",
+      "category": "looks",
+      "template": "next costume",
+      "count": 9772,
+      "before": 0,
+      "status": "high"
+    },
+    {
+      "id": "looks_switch_backdrop",
+      "category": "looks",
+      "template": "switch backdrop to [backdrop1 v]",
+      "count": 6195,
+      "before": 0,
+      "status": "high"
+    },
+    {
+      "id": "looks_next_backdrop",
+      "category": "looks",
+      "template": "next backdrop",
+      "count": 5584,
+      "before": 0,
+      "status": "high"
+    },
+    {
+      "id": "looks_change_effect",
+      "category": "looks",
+      "template": "change [color v] effect by (25)",
+      "count": 9632,
+      "before": 0,
+      "status": "high"
+    },
+    {
+      "id": "looks_set_effect",
+      "category": "looks",
+      "template": "set [color v] effect to (0)",
+      "count": 9632,
+      "before": 0,
+      "status": "high"
+    },
+    {
+      "id": "looks_clear_effects",
+      "category": "looks",
+      "template": "clear graphic effects",
+      "count": 9772,
+      "before": 0,
+      "status": "high"
+    },
+    {
+      "id": "looks_change_size",
+      "category": "looks",
+      "template": "change size by (10)",
+      "count": 4837,
+      "before": 0,
+      "status": "ok"
+    },
+    {
+      "id": "looks_set_size",
+      "category": "looks",
+      "template": "set size to (100)%",
+      "count": 18350,
+      "before": 0,
+      "status": "high"
+    },
+    {
+      "id": "looks_show",
+      "category": "looks",
+      "template": "show",
+      "count": 51327,
+      "before": 36669,
+      "status": "high"
+    },
+    {
+      "id": "looks_hide",
+      "category": "looks",
+      "template": "hide",
+      "count": 32895,
+      "before": 23123,
+      "status": "high"
+    },
+    {
+      "id": "looks_go_layer",
+      "category": "looks",
+      "template": "go to [front v] layer",
+      "count": 9633,
+      "before": 0,
+      "status": "high"
+    },
+    {
+      "id": "looks_go_layers",
+      "category": "looks",
+      "template": "go [forward v] (1) layers",
+      "count": 4799,
+      "before": 0,
+      "status": "ok"
+    },
+    {
+      "id": "looks_costume_number",
+      "category": "looks",
+      "template": "(costume [number v])",
+      "count": 4816,
+      "before": 0,
+      "status": "ok"
+    },
+    {
+      "id": "looks_backdrop_number",
+      "category": "looks",
+      "template": "(backdrop [number v])",
+      "count": 4816,
+      "before": 0,
+      "status": "ok"
+    },
+    {
+      "id": "looks_size",
+      "category": "looks",
+      "template": "(size)",
+      "count": 3504,
+      "before": 3504,
+      "status": "ok"
+    },
+    {
+      "id": "sound_play_until",
+      "category": "sound",
+      "template": "play sound [Meow v] until done",
+      "count": 3420,
+      "before": 0,
+      "status": "ok"
+    },
+    {
+      "id": "sound_play",
+      "category": "sound",
+      "template": "play sound [Meow v]",
+      "count": 21253,
+      "before": 17763,
+      "status": "high"
+    },
+    {
+      "id": "sound_stop_all",
+      "category": "sound",
+      "template": "stop all sounds",
+      "count": 3490,
+      "before": 0,
+      "status": "ok"
+    },
+    {
+      "id": "sound_change_volume",
+      "category": "sound",
+      "template": "change volume by (-10)",
+      "count": 5165,
+      "before": 0,
+      "status": "high"
+    },
+    {
+      "id": "sound_set_volume",
+      "category": "sound",
+      "template": "set volume to (100)%",
+      "count": 6910,
+      "before": 0,
+      "status": "high"
+    },
+    {
+      "id": "sound_volume",
+      "category": "sound",
+      "template": "(volume)",
+      "count": 1886,
+      "before": 141,
+      "status": "ok"
+    },
+    {
+      "id": "event_green_flag",
+      "category": "events",
+      "template": "when green flag clicked",
+      "count": 297373,
+      "before": 247373,
+      "status": "high"
+    },
+    {
+      "id": "event_key_pressed",
+      "category": "events",
+      "template": "when [space v] key pressed",
+      "count": 3761,
+      "before": 2365,
+      "status": "ok"
+    },
+    {
+      "id": "event_sprite_clicked",
+      "category": "events",
+      "template": "when this sprite clicked",
+      "count": 3024,
+      "before": 2326,
+      "status": "ok"
+    },
+    {
+      "id": "event_backdrop_switch",
+      "category": "events",
+      "template": "when backdrop switches to [backdrop1 v]",
+      "count": 611,
+      "before": 0,
+      "status": "ok"
+    },
+    {
+      "id": "event_loudness",
+      "category": "events",
+      "template": "when [loudness v] > (10)",
+      "count": 524,
+      "before": 0,
+      "status": "ok"
+    },
+    {
+      "id": "event_receive",
+      "category": "events",
+      "template": "when I receive [message1 v]",
+      "count": 377823,
+      "before": 274005,
+      "status": "high"
+    },
+    {
+      "id": "event_broadcast",
+      "category": "events",
+      "template": "broadcast [message1 v]",
+      "count": 285010,
+      "before": 252432,
+      "status": "high"
+    },
+    {
+      "id": "event_broadcast_wait",
+      "category": "events",
+      "template": "broadcast [message1 v] and wait",
+      "count": 2318,
+      "before": 2318,
+      "status": "ok"
+    },
+    {
+      "id": "control_wait",
+      "category": "control",
+      "template": "wait (1) seconds",
+      "count": 258242,
+      "before": 181999,
+      "status": "high"
+    },
+    {
+      "id": "control_repeat",
+      "category": "control",
+      "template": "repeat (10)",
+      "count": 344959,
+      "before": 241932,
+      "status": "high"
+    },
+    {
+      "id": "control_forever",
+      "category": "control",
+      "template": "forever",
+      "count": 197218,
+      "before": 185516,
+      "status": "high"
+    },
+    {
+      "id": "control_if",
+      "category": "control",
+      "template": "if <> then",
+      "count": 1153533,
+      "before": 1056680,
+      "status": "high"
+    },
+    {
+      "id": "control_if_else",
+      "category": "control",
+      "template": "else",
+      "count": 155877,
+      "before": 143981,
+      "status": "high"
+    },
+    {
+      "id": "control_wait_until",
+      "category": "control",
+      "template": "wait until <>",
+      "count": 2308,
+      "before": 2308,
+      "status": "ok"
+    },
+    {
+      "id": "control_repeat_until",
+      "category": "control",
+      "template": "repeat until <>",
+      "count": 63414,
+      "before": 61750,
+      "status": "high"
+    },
+    {
+      "id": "control_stop",
+      "category": "control",
+      "template": "stop [all v]",
+      "count": 25215,
+      "before": 25215,
+      "status": "high"
+    },
+    {
+      "id": "control_clone_start",
+      "category": "control",
+      "template": "when I start as a clone",
+      "count": 16383,
+      "before": 16383,
+      "status": "high"
+    },
+    {
+      "id": "control_create_clone",
+      "category": "control",
+      "template": "create clone of [myself v]",
+      "count": 4691,
+      "before": 4691,
+      "status": "ok"
+    },
+    {
+      "id": "control_delete_clone",
+      "category": "control",
+      "template": "delete this clone",
+      "count": 18612,
+      "before": 18612,
+      "status": "high"
+    },
+    {
+      "id": "sensing_touching",
+      "category": "sensing",
+      "template": "touching [edge v]?",
+      "count": 42132,
+      "before": 39228,
+      "status": "high"
+    },
+    {
+      "id": "sensing_touching_color",
+      "category": "sensing",
+      "template": "touching color [#ff0000]?",
+      "count": 6212,
+      "before": 0,
+      "status": "high"
+    },
+    {
+      "id": "sensing_color_touching",
+      "category": "sensing",
+      "template": "color [#ff0000] is touching [#0000ff]?",
+      "count": 3001,
+      "before": 0,
+      "status": "ok"
+    },
+    {
+      "id": "sensing_distance",
+      "category": "sensing",
+      "template": "distance to [mouse-pointer v]",
+      "count": 6212,
+      "before": 0,
+      "status": "high"
+    },
+    {
+      "id": "sensing_ask",
+      "category": "sensing",
+      "template": "ask [What is your name?] and wait",
+      "count": 12464,
+      "before": 9323,
+      "status": "high"
+    },
+    {
+      "id": "sensing_answer",
+      "category": "sensing",
+      "template": "(answer)",
+      "count": 12464,
+      "before": 9323,
+      "status": "high"
+    },
+    {
+      "id": "sensing_key_pressed",
+      "category": "sensing",
+      "template": "key [space v] pressed?",
+      "count": 175185,
+      "before": 169377,
+      "status": "high"
+    },
+    {
+      "id": "sensing_mouse_down",
+      "category": "sensing",
+      "template": "mouse down?",
+      "count": 10904,
+      "before": 0,
+      "status": "high"
+    },
+    {
+      "id": "sensing_mouse_x",
+      "category": "sensing",
+      "template": "(mouse x)",
+      "count": 7623,
+      "before": 1118,
+      "status": "high"
+    },
+    {
+      "id": "sensing_mouse_y",
+      "category": "sensing",
+      "template": "(mouse y)",
+      "count": 7623,
+      "before": 1118,
+      "status": "high"
+    },
+    {
+      "id": "sensing_drag_mode",
+      "category": "sensing",
+      "template": "set drag mode [draggable v]",
+      "count": 3054,
+      "before": 0,
+      "status": "ok"
+    },
+    {
+      "id": "sensing_loudness",
+      "category": "sensing",
+      "template": "(loudness)",
+      "count": 3141,
+      "before": 0,
+      "status": "ok"
+    },
+    {
+      "id": "sensing_timer",
+      "category": "sensing",
+      "template": "(timer)",
+      "count": 8821,
+      "before": 5680,
+      "status": "high"
+    },
+    {
+      "id": "sensing_reset_timer",
+      "category": "sensing",
+      "template": "reset timer",
+      "count": 7489,
+      "before": 1207,
+      "status": "high"
+    },
+    {
+      "id": "sensing_of",
+      "category": "sensing",
+      "template": "([x position v] of [Sprite1 v])",
+      "count": 23470,
+      "before": 23470,
+      "status": "high"
+    },
+    {
+      "id": "sensing_current",
+      "category": "sensing",
+      "template": "(current [year v])",
+      "count": 6212,
+      "before": 0,
+      "status": "high"
+    },
+    {
+      "id": "sensing_days_since_2000",
+      "category": "sensing",
+      "template": "(days since 2000)",
+      "count": 6282,
+      "before": 0,
+      "status": "high"
+    },
+    {
+      "id": "sensing_username",
+      "category": "sensing",
+      "template": "(username)",
+      "count": 6282,
+      "before": 0,
+      "status": "high"
+    },
+    {
+      "id": "op_add",
+      "category": "operators",
+      "template": "((1) + (2))",
+      "count": 412400,
+      "before": 377978,
+      "status": "high"
+    },
+    {
+      "id": "op_sub",
+      "category": "operators",
+      "template": "((1) - (2))",
+      "count": 286133,
+      "before": 255062,
+      "status": "high"
+    },
+    {
+      "id": "op_mul",
+      "category": "operators",
+      "template": "((1) * (2))",
+      "count": 401005,
+      "before": 374017,
+      "status": "high"
+    },
+    {
+      "id": "op_div",
+      "category": "operators",
+      "template": "((1) / (2))",
+      "count": 110802,
+      "before": 101656,
+      "status": "high"
+    },
+    {
+      "id": "op_random",
+      "category": "operators",
+      "template": "(pick random (1) to (10))",
+      "count": 92108,
+      "before": 88829,
+      "status": "high"
+    },
+    {
+      "id": "op_gt",
+      "category": "operators",
+      "template": "<(1) > (2)>",
+      "count": 410444,
+      "before": 371493,
+      "status": "high"
+    },
+    {
+      "id": "op_lt",
+      "category": "operators",
+      "template": "<(1) < (2)>",
+      "count": 299624,
+      "before": 276618,
+      "status": "high"
+    },
+    {
+      "id": "op_eq",
+      "category": "operators",
+      "template": "<(1) = (2)>",
+      "count": 309504,
+      "before": 302055,
+      "status": "high"
+    },
+    {
+      "id": "op_and",
+      "category": "operators",
+      "template": "<<> and <>>",
+      "count": 25442,
+      "before": 24048,
+      "status": "high"
+    },
+    {
+      "id": "op_or",
+      "category": "operators",
+      "template": "<<> or <>>",
+      "count": 19866,
+      "before": 17424,
+      "status": "high"
+    },
+    {
+      "id": "op_not",
+      "category": "operators",
+      "template": "<not <>>",
+      "count": 10858,
+      "before": 9464,
+      "status": "high"
+    },
+    {
+      "id": "op_join",
+      "category": "operators",
+      "template": "(join [apple ] [banana])",
+      "count": 234811,
+      "before": 106403,
+      "status": "high"
+    },
+    {
+      "id": "op_letter",
+      "category": "operators",
+      "template": "(letter (1) of [apple])",
+      "count": 31528,
+      "before": 23478,
+      "status": "high"
+    },
+    {
+      "id": "op_length",
+      "category": "operators",
+      "template": "(length of [apple])",
+      "count": 137875,
+      "before": 105557,
+      "status": "high"
+    },
+    {
+      "id": "op_contains",
+      "category": "operators",
+      "template": "([apple] contains [a]?)",
+      "count": 557,
+      "before": 0,
+      "status": "ok"
+    },
+    {
+      "id": "op_mod",
+      "category": "operators",
+      "template": "((7) mod (3))",
+      "count": 56790,
+      "before": 53732,
+      "status": "high"
+    },
+    {
+      "id": "op_round",
+      "category": "operators",
+      "template": "(round (3.4))",
+      "count": 17550,
+      "before": 6064,
+      "status": "high"
+    },
+    {
+      "id": "op_math",
+      "category": "operators",
+      "template": "([abs v] of (0))",
+      "count": 114856,
+      "before": 106766,
+      "status": "high"
+    },
+    {
+      "id": "op_math_10pow",
+      "category": "operators",
+      "template": "([10^ v] of (2))",
+      "count": 628,
+      "before": 0,
+      "status": "ok"
+    },
+    {
+      "id": "var_set",
+      "category": "variables",
+      "template": "set [score v] to (0)",
+      "count": 2122760,
+      "before": 1815482,
+      "status": "high"
+    },
+    {
+      "id": "var_change",
+      "category": "variables",
+      "template": "change [score v] by (1)",
+      "count": 602221,
+      "before": 492144,
+      "status": "high"
+    },
+    {
+      "id": "var_show",
+      "category": "variables",
+      "template": "show variable [score v]",
+      "count": 4802,
+      "before": 0,
+      "status": "ok"
+    },
+    {
+      "id": "var_hide",
+      "category": "variables",
+      "template": "hide variable [score v]",
+      "count": 2714,
+      "before": 0,
+      "status": "ok"
+    },
+    {
+      "id": "list_add",
+      "category": "lists",
+      "template": "add [thing] to [items v]",
+      "count": 528242,
+      "before": 491477,
+      "status": "high"
+    },
+    {
+      "id": "list_delete",
+      "category": "lists",
+      "template": "delete (1) of [items v]",
+      "count": 44030,
+      "before": 34007,
+      "status": "high"
+    },
+    {
+      "id": "list_delete_all",
+      "category": "lists",
+      "template": "delete all of [items v]",
+      "count": 270433,
+      "before": 246020,
+      "status": "high"
+    },
+    {
+      "id": "list_insert",
+      "category": "lists",
+      "template": "insert [thing] at (1) of [items v]",
+      "count": 5144,
+      "before": 2360,
+      "status": "high"
+    },
+    {
+      "id": "list_replace",
+      "category": "lists",
+      "template": "replace item (1) of [items v] with [thing]",
+      "count": 134215,
+      "before": 122820,
+      "status": "high"
+    },
+    {
+      "id": "list_item",
+      "category": "lists",
+      "template": "(item (1) of [items v])",
+      "count": 316789,
+      "before": 288392,
+      "status": "high"
+    },
+    {
+      "id": "list_item_num",
+      "category": "lists",
+      "template": "(item # of [thing] in [items v])",
+      "count": 1254,
+      "before": 0,
+      "status": "ok"
+    },
+    {
+      "id": "list_length",
+      "category": "lists",
+      "template": "(length of [items v])",
+      "count": 115621,
+      "before": 89689,
+      "status": "high"
+    },
+    {
+      "id": "list_contains",
+      "category": "lists",
+      "template": "([items v] contains [thing]?)",
+      "count": 1252,
+      "before": 0,
+      "status": "ok"
+    },
+    {
+      "id": "list_show",
+      "category": "lists",
+      "template": "show list [items v]",
+      "count": 2714,
+      "before": 0,
+      "status": "ok"
+    },
+    {
+      "id": "list_hide",
+      "category": "lists",
+      "template": "hide list [items v]",
+      "count": 2714,
+      "before": 0,
+      "status": "ok"
+    },
+    {
+      "id": "pen_clear",
+      "category": "pen",
+      "template": "erase all",
+      "count": 84619,
+      "before": 75727,
+      "status": "high"
+    },
+    {
+      "id": "pen_stamp",
+      "category": "pen",
+      "template": "stamp",
+      "count": 8141,
+      "before": 3505,
+      "status": "high"
+    },
+    {
+      "id": "pen_down",
+      "category": "pen",
+      "template": "pen down",
+      "count": 107261,
+      "before": 94113,
+      "status": "high"
+    },
+    {
+      "id": "pen_up",
+      "category": "pen",
+      "template": "pen up",
+      "count": 117919,
+      "before": 104771,
+      "status": "high"
+    },
+    {
+      "id": "pen_set_color",
+      "category": "pen",
+      "template": "set pen color to [#ff0000]",
+      "count": 93678,
+      "before": 85166,
+      "status": "high"
+    },
+    {
+      "id": "pen_change_color",
+      "category": "pen",
+      "template": "change pen color by (10)",
+      "count": 2318,
+      "before": 0,
+      "status": "ok"
+    },
+    {
+      "id": "pen_set_size",
+      "category": "pen",
+      "template": "set pen size to (1)",
+      "count": 79395,
+      "before": 70503,
+      "status": "high"
+    },
+    {
+      "id": "pen_change_size",
+      "category": "pen",
+      "template": "change pen size by (1)",
+      "count": 2318,
+      "before": 0,
+      "status": "ok"
+    },
+    {
+      "id": "pen_set_param",
+      "category": "pen",
+      "template": "set pen [color v] to (50)",
+      "count": 2280,
+      "before": 0,
+      "status": "ok"
+    },
+    {
+      "id": "music_play_drum",
+      "category": "music",
+      "template": "play drum (1) for (0.25) beats",
+      "count": 8613,
+      "before": 0,
+      "status": "high"
+    },
+    {
+      "id": "music_rest",
+      "category": "music",
+      "template": "rest for (0.25) beats",
+      "count": 11484,
+      "before": 0,
+      "status": "high"
+    },
+    {
+      "id": "music_play_note",
+      "category": "music",
+      "template": "play note (60) for (0.5) beats",
+      "count": 14203,
+      "before": 0,
+      "status": "high"
+    },
+    {
+      "id": "music_set_instrument",
+      "category": "music",
+      "template": "set instrument to (1)",
+      "count": 5818,
+      "before": 0,
+      "status": "high"
+    },
+    {
+      "id": "music_set_tempo",
+      "category": "music",
+      "template": "set tempo to (60)",
+      "count": 5742,
+      "before": 0,
+      "status": "high"
+    },
+    {
+      "id": "music_change_tempo",
+      "category": "music",
+      "template": "change tempo by (20)",
+      "count": 8630,
+      "before": 0,
+      "status": "high"
+    },
+    {
+      "id": "video_when_motion",
+      "category": "video",
+      "template": "when video motion > (10)",
+      "count": 1862,
+      "before": 0,
+      "status": "ok"
+    },
+    {
+      "id": "video_turn_on",
+      "category": "video",
+      "template": "turn video [on v]",
+      "count": 7372,
+      "before": 0,
+      "status": "high"
+    },
+    {
+      "id": "video_transparency",
+      "category": "video",
+      "template": "set video transparency to (50)",
+      "count": 7372,
+      "before": 0,
+      "status": "high"
+    },
+    {
+      "id": "video_motion_on",
+      "category": "video",
+      "template": "video [motion v] on [this sprite v]?",
+      "count": 3610,
+      "before": 0,
+      "status": "ok"
+    },
+    {
+      "id": "tts_speak",
+      "category": "text2speech",
+      "template": "speak [Hello!]",
+      "count": 5624,
+      "before": 0,
+      "status": "high"
+    },
+    {
+      "id": "translate_text",
+      "category": "translate",
+      "template": "translate [hello] to [French v]",
+      "count": 4122,
+      "before": 0,
+      "status": "ok"
+    },
+    {
+      "id": "translate_language",
+      "category": "translate",
+      "template": "(language)",
+      "count": 2896,
+      "before": 0,
+      "status": "ok"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "pen",
+      "kind": "official",
+      "blocks": [
+        {
+          "template": "erase all",
+          "count": 84619,
+          "block_id": "pen_clear"
+        },
+        {
+          "template": "stamp",
+          "count": 8141,
+          "block_id": "pen_stamp"
+        },
+        {
+          "template": "pen down",
+          "count": 107261,
+          "block_id": "pen_down"
+        },
+        {
+          "template": "pen up",
+          "count": 117919,
+          "block_id": "pen_up"
+        },
+        {
+          "template": "set pen color to (#ff0000)",
+          "count": 93678,
+          "block_id": "pen_set_color"
+        },
+        {
+          "template": "change pen color by (10)",
+          "count": 2318,
+          "block_id": "pen_change_color"
+        },
+        {
+          "template": "set pen size to (3)",
+          "count": 79395,
+          "block_id": "pen_set_size"
+        },
+        {
+          "template": "change pen size by (1)",
+          "count": 2318,
+          "block_id": "pen_change_size"
+        },
+        {
+          "template": "set pen [transparency v] to (50)",
+          "count": 2280,
+          "block_id": "pen_set_param"
+        }
+      ]
+    },
+    {
+      "id": "music",
+      "kind": "official",
+      "blocks": [
+        {
+          "template": "play drum (1) for (0.25) beats",
+          "count": 8613,
+          "block_id": "music_play_drum"
+        },
+        {
+          "template": "rest for (0.25) beats",
+          "count": 11484,
+          "block_id": "music_rest"
+        },
+        {
+          "template": "play note (60) for (0.5) beats",
+          "count": 14203,
+          "block_id": "music_play_note"
+        },
+        {
+          "template": "set instrument to (1)",
+          "count": 5818,
+          "block_id": "music_set_instrument"
+        },
+        {
+          "template": "set tempo to (60)",
+          "count": 5742,
+          "block_id": "music_set_tempo"
+        },
+        {
+          "template": "change tempo by (20)",
+          "count": 8630,
+          "block_id": "music_change_tempo"
+        }
+      ]
+    },
+    {
+      "id": "video",
+      "kind": "official",
+      "blocks": [
+        {
+          "template": "when video motion > (10)",
+          "count": 1862,
+          "block_id": "video_when_motion"
+        },
+        {
+          "template": "turn video [on v]",
+          "count": 7372,
+          "block_id": "video_turn_on"
+        },
+        {
+          "template": "set video transparency to (50)",
+          "count": 7372,
+          "block_id": "video_transparency"
+        },
+        {
+          "template": "video [motion v] on [this sprite v]?",
+          "count": 3610,
+          "block_id": "video_motion_on"
+        }
+      ]
+    },
+    {
+      "id": "text2speech",
+      "kind": "official",
+      "blocks": [
+        {
+          "template": "speak [Hello!]",
+          "count": 5624,
+          "block_id": "tts_speak"
+        }
+      ]
+    },
+    {
+      "id": "translate",
+      "kind": "official",
+      "blocks": [
+        {
+          "template": "translate [hello] to [French v]",
+          "count": 4122,
+          "block_id": "translate_text"
+        },
+        {
+          "template": "(language)",
+          "count": 2896,
+          "block_id": "translate_language"
+        }
+      ]
+    },
+    {
+      "id": "laser_cutter",
+      "kind": "third_party_fictional",
+      "name": "Laser Cutter",
+      "blocks": [
+        {
+          "template": "connect laser to port (1)",
+          "count": 10452
+        },
+        {
+          "template": "set laser power to (80)%",
+          "count": 10452
+        },
+        {
+          "template": "fire laser for (2) seconds",
+          "count": 10452
+        },
+        {
+          "template": "when laser overheats",
+          "count": 10452
+        },
+        {
+          "template": "cool down for (3) seconds",
+          "count": 10452
+        }
+      ]
+    },
+    {
+      "id": "drone_nav",
+      "kind": "third_party_fictional",
+      "name": "Drone Navigation",
+      "blocks": [
+        {
+          "template": "take off to height (120)",
+          "count": 10188
+        },
+        {
+          "template": "fly to waypoint (3)",
+          "count": 10188
+        },
+        {
+          "template": "set rotor speed to (60)%",
+          "count": 10188
+        },
+        {
+          "template": "when obstacle detected",
+          "count": 10188
+        },
+        {
+          "template": "land safely",
+          "count": 10188
+        }
+      ]
+    },
+    {
+      "id": "bio_scanner",
+      "kind": "third_party_fictional",
+      "name": "Bio Scanner",
+      "blocks": [
+        {
+          "template": "scan sample (1)",
+          "count": 10428
+        },
+        {
+          "template": "set scanner gain to (25)",
+          "count": 10428
+        },
+        {
+          "template": "when scan complete",
+          "count": 10428
+        },
+        {
+          "template": "report species count (12)",
+          "count": 10428
+        },
+        {
+          "template": "calibrate sensor for (2) seconds",
+          "count": 10428
+        }
+      ]
+    },
+    {
+      "id": "quantum_dice",
+      "kind": "third_party_fictional",
+      "name": "Quantum Dice",
+      "blocks": [
+        {
+          "template": "roll quantum dice (6)",
+          "count": 9720
+        },
+        {
+          "template": "set entanglement to (on v)",
+          "count": 9720
+        },
+        {
+          "template": "when collapse occurs",
+          "count": 9720
+        },
+        {
+          "template": "read outcome value",
+          "count": 9720
+        },
+        {
+          "template": "reset qubits",
+          "count": 9720
+        }
+      ]
+    },
+    {
+      "id": "hologram",
+      "kind": "third_party_fictional",
+      "name": "Hologram Stage",
+      "blocks": [
+        {
+          "template": "project hologram (1) at depth (40)",
+          "count": 11124
+        },
+        {
+          "template": "set hologram opacity to (70)%",
+          "count": 11124
+        },
+        {
+          "template": "when hologram touched",
+          "count": 11124
+        },
+        {
+          "template": "rotate hologram by (15) degrees",
+          "count": 11124
+        },
+        {
+          "template": "clear hologram stage",
+          "count": 11124
+        }
+      ]
+    },
+    {
+      "id": "weather_station",
+      "kind": "third_party_fictional",
+      "name": "Weather Station",
+      "blocks": [
+        {
+          "template": "read wind speed",
+          "count": 9192
+        },
+        {
+          "template": "set rain intensity to (40)%",
+          "count": 9192
+        },
+        {
+          "template": "when storm warning",
+          "count": 9192
+        },
+        {
+          "template": "forecast next (3) hours",
+          "count": 9192
+        },
+        {
+          "template": "log temperature (21)",
+          "count": 9192
+        }
+      ]
+    },
+    {
+      "id": "nano_assembler",
+      "kind": "third_party_fictional",
+      "name": "Nano Assembler",
+      "blocks": [
+        {
+          "template": "load blueprint (2)",
+          "count": 10164
+        },
+        {
+          "template": "assemble layer (1)",
+          "count": 10164
+        },
+        {
+          "template": "set precision to (0.5)",
+          "count": 10164
+        },
+        {
+          "template": "when assembly done",
+          "count": 10164
+        },
+        {
+          "template": "purge chamber",
+          "count": 10164
+        }
+      ]
+    },
+    {
+      "id": "gravity_well",
+      "kind": "third_party_fictional",
+      "name": "Gravity Well",
+      "blocks": [
+        {
+          "template": "create well at x: (0) y: (0)",
+          "count": 11160
+        },
+        {
+          "template": "set well mass to (900)",
+          "count": 11160
+        },
+        {
+          "template": "when object captured",
+          "count": 11160
+        },
+        {
+          "template": "release well energy (30)",
+          "count": 11160
+        },
+        {
+          "template": "collapse well",
+          "count": 11160
+        }
+      ]
+    },
+    {
+      "id": "sonar_array",
+      "kind": "third_party_fictional",
+      "name": "Sonar Array",
+      "blocks": [
+        {
+          "template": "ping sonar sector (2)",
+          "count": 10308
+        },
+        {
+          "template": "set sonar range to (300)",
+          "count": 10308
+        },
+        {
+          "template": "when echo returns",
+          "count": 10308
+        },
+        {
+          "template": "plot contact at distance (120)",
+          "count": 10308
+        },
+        {
+          "template": "sweep array by (45) degrees",
+          "count": 10308
+        }
+      ]
+    },
+    {
+      "id": "chrono_shift",
+      "kind": "third_party_fictional",
+      "name": "Chrono Shift",
+      "blocks": [
+        {
+          "template": "rewind timeline by (5) seconds",
+          "count": 9240
+        },
+        {
+          "template": "set time dilation to (0.5)",
+          "count": 9240
+        },
+        {
+          "template": "when paradox detected",
+          "count": 9240
+        },
+        {
+          "template": "freeze timeline",
+          "count": 9240
+        },
+        {
+          "template": "resume timeline",
+          "count": 9240
+        }
+      ]
+    },
+    {
+      "id": "plasma_welder",
+      "kind": "third_party_fictional",
+      "name": "Plasma Welder",
+      "blocks": [
+        {
+          "template": "ignite plasma torch",
+          "count": 8544
+        },
+        {
+          "template": "set plasma heat to (1200)",
+          "count": 8544
+        },
+        {
+          "template": "weld seam (3)",
+          "count": 8544
+        },
+        {
+          "template": "when weld complete",
+          "count": 8544
+        },
+        {
+          "template": "vent plasma",
+          "count": 8544
+        }
+      ]
+    },
+    {
+      "id": "swarm_bee",
+      "kind": "third_party_fictional",
+      "name": "Swarm Controller",
+      "blocks": [
+        {
+          "template": "deploy swarm of (12)",
+          "count": 9480
+        },
+        {
+          "template": "set swarm cohesion to (60)%",
+          "count": 9480
+        },
+        {
+          "template": "when swarm scattered",
+          "count": 9480
+        },
+        {
+          "template": "recall swarm",
+          "count": 9480
+        },
+        {
+          "template": "mark hive at x: (0) y: (0)",
+          "count": 9480
+        }
+      ]
+    }
+  ],
+  "my_blocks": {
+    "define_lines": 126446,
+    "samples": 15000
+  }
+}
